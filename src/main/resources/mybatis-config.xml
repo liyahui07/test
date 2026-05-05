@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+    <!--    开启驼峰命名转换-->
+    <settings>
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+    </settings>
+
+    <!--    启用pageHelper插件-->
+<!--    <plugins>-->
+<!--        <plugin interceptor="com.github.pagehelper.PageInterceptor">-->
+<!--            &lt;!&ndash;            设置数据库的类型&ndash;&gt;-->
+<!--            <property name="helperDialect" value="mysql"/>-->
+<!--            &lt;!&ndash;            分页合理化&ndash;&gt;-->
+<!--            <property name="reasonable" value="true"/>-->
+<!--        </plugin>-->
+<!--    </plugins>-->
+
+
+    <environments default="test">
+                <environment id="test">
+        <!--            jdbc 支持事务的提交方式-->
+                    <transactionManager type="JDBC"></transactionManager>
+        <!--            采用连接池方式管理数据库连接-->
+                    <dataSource type="POOLED">
+                        <property name="driver" value="com.mysql.cj.jdbc.Driver"/>
+                        <property name="url" value="jdbc:mysql://localhost:3306/exam"/>
+                        <property name="username" value="root"/>
+                        <property name="password" value="123456"/>
+                    </dataSource>
+                </environment>
+        <!--        采用连接池的方式进行数据库的连接-->
+<!--        <environment id="c3p0">-->
+<!--            <transactionManager type="JDBC"></transactionManager>-->
+<!--            <dataSource type="com.practice.mybatis.C3P0DataSourceFactory">-->
+<!--                <property name="driverClass" value="com.mysql.cj.jdbc.Driver"/>-->
+<!--                <property name="jdbcUrl" value="jdbc:mysql://localhost:3306/exam?useUnicode=true"/>-->
+<!--                <property name="user" value="root"/>-->
+<!--                <property name="password" value="123456"/>-->
+<!--                <property name="initialPoolSize" value="5"/>-->
+<!--                <property name="maxPoolSize" value="20"/>-->
+<!--                <property name="minPoolSize" value="5"/>-->
+<!--            </dataSource>-->
+<!--        </environment>-->
+
+    </environments>
+
+
+
+
+    <mappers>
+        <mapper resource="mapper/exam.xml"/>
+    </mappers>
+</configuration>

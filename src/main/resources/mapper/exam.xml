@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="question">
+    <insert id="insertQuestion" parameterType="java.util.List">
+        insert into question2 (question_title,answer,options,course_id,course_name)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+            (#{item.questionTitle},#{item.answer},#{item.options},#{item.courseId},#{item.courseName})
+        </foreach>
+    </insert>
+
+    <insert id="insertQuestionId" parameterType="java.util.List">
+        insert into question (question_id,course_id,course_name)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+            (#{item.questionId},#{item.courseId},#{item.courseName})
+        </foreach>
+        ;
+    </insert>
+
+    <select id="selectQuestionId" parameterType="java.util.Map" resultType="com.exam.entity.Question">
+        select *
+        from question
+        where course_id = #{courseId}
+        limit #{min},#{max};
+    </select>
+
+    <select id="selectCourse" parameterType="Integer" resultType="Integer">
+        select count(*) from question  where course_id = #{courseID};
+    </select>
+</mapper>
